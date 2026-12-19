@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="A private, simple paycheck allocation calculator. Split each paycheck into the categories you choose.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Money Split">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Money Split — Paycheck planner</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101411;--surface:#171d19;--surface2:#1d2520;--line:#2b352e;--text:#f1f5f1;--muted:#98a49b;--green:#9ee6ad;--green2:#62cb82;--red:#ff927f;--amber:#f3c978;--radius:20px;--shadow:0 16px 48px #0003;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -20%,#24412d55,transparent 45%),var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}.app{max-width:1160px;margin:auto;padding:30px 32px 54px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.04em;font-size:20px}.brand-mark{width:38px;height:38px;border-radius:13px;background:#203c29;display:grid;place-items:center;color:var(--green)}.brand-mark svg{width:22px}.local-pill{font-size:12px;color:#b8c5bb;border:1px solid var(--line);border-radius:999px;padding:8px 12px;display:flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:99px;background:var(--green2);box-shadow:0 0 10px #62cb8270}.intro{margin-bottom:28px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-weight:700}.intro h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.055em;margin:10px 0 9px}.intro p{margin:0;color:var(--muted);font-size:15px}.dashboard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:18px;margin-bottom:18px}.card{background:linear-gradient(145deg,#1b231e,#171d19);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.pay-card{padding:25px 27px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.card-heading{color:var(--muted);font-size:13px;font-weight:550}.amount-wrap{display:flex;align-items:center;gap:10px;margin-top:14px}.currency{font-size:28px;color:#77847a;font-weight:550}.amount-input{background:transparent;border:0;color:var(--text);font-weight:700;font-size:clamp(40px,7vw,58px);letter-spacing:-.06em;width:min(100%,440px);padding:0}.amount-input::placeholder{color:#58645a}.pay-hint{font-size:12px;color:#839087;margin-top:10px}.summary-card{padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between}.summary-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.summary-head strong{font-size:13px}.status{font-size:11px;color:var(--green);background:#23442e;padding:6px 9px;border-radius:99px;white-space:nowrap}.status.warn{color:var(--amber);background:#46391f}.status.over{color:#ffb2a3;background:#482a25}.summary-values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px 0 18px}.metric-label{font-size:11px;color:var(--muted);margin-bottom:5px}.metric-value{font-size:22px;font-weight:680;letter-spacing:-.04em}.metric-value.green{color:var(--green)}.progress-track{height:7px;background:#29322c;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:8px;transition:width .25s}.summary-note{font-size:11px;color:var(--muted);margin-top:10px;min-height:15px}.categories-card{padding:25px 26px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.section-head h2{font-size:17px;letter-spacing:-.03em;margin:0 0 5px}.section-head p{font-size:12px;color:var(--muted);margin:0}.category-list{display:flex;flex-direction:column}.category{display:grid;grid-template-columns:minmax(160px,1fr) 116px 140px 38px;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #29312b}.category-top{display:flex;flex-direction:column;gap:4px;min-width:0}.category-name{background:transparent;border:0;color:var(--text);padding:5px 0;font-size:14px;font-weight:590;min-width:0;width:100%}.category-sub{font-size:10px;color:#819087}.percent-box{display:flex;align-items:center;background:#111713;border:1px solid #303a33;border-radius:10px;padding:0 10px;gap:5px}.percent-box input{width:100%;min-width:0;padding:9px 0;color:var(--text);background:transparent;border:0;text-align:right;font-size:13px}.percent-box span{font-size:12px;color:var(--muted)}.allocation{text-align:right}.allocation strong{display:block;font-size:15px;font-weight:650}.allocation small{color:var(--muted);font-size:10px}.delete-btn{width:34px;height:34px;border:1px solid transparent;border-radius:10px;background:transparent;color:#748178;display:grid;place-items:center}.delete-btn:hover{color:var(--red);background:#482a252e;border-color:#62352d}.delete-btn svg{width:16px;height:16px}.add-row{display:flex;gap:9px;margin-top:19px}.add-row input{min-width:0;flex:1;background:#111713;border:1px solid #303a33;border-radius:11px;padding:11px 13px;color:var(--text);font-size:13px}.add-btn{background:#c2f1cb;color:#142218;border:0;border-radius:11px;padding:0 16px;font-size:13px;font-weight:700;transition:transform .15s,background .15s}.add-btn:hover{background:#d8f9dd;transform:translateY(-1px)}.empty-state{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}.footer{display:flex;justify-content:space-between;gap:20px;color:#7e8b81;font-size:11px;padding:20px 3px}.footer span{display:flex;align-items:center;gap:6px}.footer svg{width:13px;height:13px;color:var(--green)}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#26332a;border:1px solid #405247;padding:11px 16px;border-radius:12px;color:var(--text);font-size:13px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.app{padding:22px 18px calc(34px + env(safe-area-inset-bottom))}.topbar{margin-bottom:31px}.dashboard{grid-template-columns:1fr;gap:12px}.pay-card{min-height:185px}.summary-card{min-height:172px}.categories-card{padding:21px 18px}.category{grid-template-columns:minmax(100px,1fr) 87px minmax(82px,110px) 32px;gap:8px;padding:13px 0}.category-name{font-size:13px}.category-sub{font-size:9px}.percent-box{padding:0 7px}.percent-box input{font-size:12px}.allocation strong{font-size:13px}.delete-btn{width:31px;height:31px}.footer{font-size:10px;flex-wrap:wrap}.local-pill{font-size:10px;padding:7px 9px}}
+    @media(max-width:390px){.app{padding-left:13px;padding-right:13px}.category{grid-template-columns:minmax(90px,1fr) 78px minmax(76px,92px) 28px;gap:6px}.categories-card{padding-left:13px;padding-right:13px}.allocation strong{font-size:12px}.percent-box input{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5h14a2 2 0 0 1 2 2v8H6a2 2 0 0 1-2-2v-8Zm0 0V6a2 2 0 0 1 2-2h11M4 12h16m-4 2.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 14.5h2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>Money Split</div>
+      <div class="local-pill"><span class="dot"></span> Saved on this device</div>
+    </header>
+
+    <section class="intro"><div class="eyebrow">Your paycheck, with a plan</div><h1>Give every dollar<br>some direction.</h1><p>Enter a paycheck and see your plan come together instantly.</p></section>
+
+    <section class="dashboard" aria-label="Paycheck overview">
+      <div class="card pay-card">
+        <div><div class="card-heading">Paycheck amount</div><div class="amount-wrap"><span class="currency">$</span><input id="paycheck" class="amount-input" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Paycheck amount" placeholder="0.00"></div></div>
+        <div class="pay-hint">Enter your take-home pay for this check</div>
+      </div>
+      <div class="card summary-card">
+        <div class="summary-head"><strong>Allocation summary</strong><span id="status" class="status">Fully allocated</span></div>
+        <div class="summary-values">
+          <div><div class="metric-label">Total allocated</div><div id="allocated" class="metric-value">$0.00</div></div>
+          <div><div id="left-label" class="metric-label">Unallocated</div><div id="leftover" class="metric-value green">$0.00</div></div>
+        </div>
+        <div><div class="progress-track" aria-label="Allocation percentage"><div id="progress" class="progress-fill"></div></div><div id="summary-note" class="summary-note">100% of your paycheck has a plan.</div></div>
+      </div>
+    </section>
+
+    <section class="card categories-card" aria-labelledby="category-title">
+      <div class="section-head"><div><h2 id="category-title">Your categories</h2><p><span id="total-percent">100%</span> of paycheck allocated</p></div></div>
+      <div id="category-list" class="category-list"></div>
+      <form id="add-form" class="add-row"><input id="new-category" type="text" maxlength="48" placeholder="Add a category…" aria-label="New category name"><button class="add-btn" type="submit">+ Add category</button></form>
+    </section>
+
+    <footer class="footer"><span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Your categories stay private on this device.</span><span>No bank connection. No money moves automatically.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (()=>{
+      const KEY='money-split-v1';
+      const defaults=[
+        {id:makeId(),name:'Stocks & Investments',percent:25},
+        {id:makeId(),name:'Savings',percent:35},
+        {id:makeId(),name:'Personal Spending',percent:15},
+        {id:makeId(),name:'Reselling Business',percent:25}
+      ];
+      const $=id=>document.getElementById(id);
+      const money=new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'});
+      let state=loadState(); let toastTimer;
+      $('paycheck').value=state.paycheck;
+
+      function makeId(){return Math.random().toString(36).slice(2,10)}
+      function loadState(){
+        try{
+          const saved=JSON.parse(localStorage.getItem(KEY));
+          if(saved&&Array.isArray(saved.categories)) return {
+            paycheck:Number.isFinite(Number(saved.paycheck))&&Number(saved.paycheck)>=0?Number(saved.paycheck):1000,
+            categories:saved.categories.filter(c=>c&&typeof c.name==='string').map(c=>({id:String(c.id||makeId()),name:c.name,percent:Number.isFinite(Number(c.percent))&&Number(c.percent)>=0?Number(c.percent):0}))
+          };
+        }catch(e){}
+        return {paycheck:1000,categories:defaults};
+      }
+      function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){notify('Could not save in this browser. Check storage settings.')}}
+      function notify(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+      function render(){
+        const list=$('category-list');list.replaceChildren();
+        if(state.categories.length===0){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='No categories yet. Add one below to start your plan.';list.append(empty)}
+        state.categories.forEach(c=>{
+          const row=document.createElement('div');row.className='category';
+          const main=document.createElement('div');main.className='category-top';
+          const name=document.createElement('input');name.className='category-name';name.value=c.name;name.maxLength=48;name.setAttribute('aria-label','Category name');name.addEventListener('change',()=>{const value=name.value.trim();if(value){c.name=value;save();render()}else{name.value=c.name;notify('Category name cannot be blank.')}});
+          const sub=document.createElement('span');sub.className='category-sub';sub.textContent='of this paycheck';main.append(name,sub);
+          const percentBox=document.createElement('label');percentBox.className='percent-box';const pct=document.createElement('input');pct.type='number';pct.min='0';pct.step='0.1';pct.inputMode='decimal';pct.value=c.percent;pct.setAttribute('aria-label',c.name+' percentage');pct.addEventListener('input',()=>{const n=Number(pct.value);if(pct.value!==''&&Number.isFinite(n)&&n>=0){c.percent=n;save();updateSummary();updateAmount(c,row)}});pct.addEventListener('change',()=>{if(pct.value===''||Number(pct.value)<0){pct.value=c.percent}});const pctSign=document.createElement('span');pctSign.textContent='%';percentBox.append(pct,pctSign);
+          const allocation=document.createElement('div');allocation.className='allocation';const amount=document.createElement('strong');amount.dataset.amount='';const share=document.createElement('small');share.textContent='allocated';allocation.append(amount,share);
+          const del=document.createElement('button');del.type='button';del.className='delete-btn';del.title='Delete '+c.name;del.setAttribute('aria-label','Delete '+c.name);del.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';del.addEventListener('click',()=>{state.categories=state.categories.filter(x=>x.id!==c.id);save();render()});
+          row.append(main,percentBox,allocation,del);list.append(row);updateAmount(c,row);
+        });
+        updateSummary();
+      }
+      function allocationCents(){
+        const raw=state.categories.map(c=>(Number(state.paycheck)||0)*(Number(c.percent)||0));
+        const totalPercent=state.categories.reduce((sum,c)=>sum+(Number(c.percent)||0),0);
+        if(totalPercent<=100.000001){
+          const cents=raw.map(Math.floor), target=Math.round(raw.reduce((sum,n)=>sum+n,0));
+          let pennies=target-cents.reduce((sum,n)=>sum+n,0);
+          const order=raw.map((amount,index)=>({index,fraction:amount-Math.floor(amount)})).sort((a,b)=>b.fraction-a.fraction);
+          for(let i=0;i<pennies&&i<order.length;i++)cents[order[i].index]++;
+          return cents;
+        }
+        return raw.map(Math.round);
+      }
+      function updateAmount(category,row){const node=row?.querySelector('[data-amount]');if(!node)return;const index=state.categories.findIndex(c=>c.id===category.id);node.textContent=money.format((allocationCents()[index]||0)/100)}
+      function updateSummary(){
+        const paycheck=Number(state.paycheck)||0;const pct=state.categories.reduce((sum,c)=>sum+(Number(c.percent)||0),0);const split=allocationCents();const totalCents=split.reduce((sum,n)=>sum+n,0);const leftCents=Math.round(paycheck*100)-totalCents;
+        $('total-percent').textContent=Number(pct.toFixed(2)).toString()+'%';$('allocated').textContent=money.format(totalCents/100);
+        const status=$('status'),leftLabel=$('left-label'),leftover=$('leftover'),note=$('summary-note');status.className='status';leftover.className='metric-value green';leftLabel.textContent='Unallocated';
+        if(pct>100.000001){status.textContent='Over allocated';status.classList.add('over');leftLabel.textContent='Over by';leftover.textContent=money.format(Math.abs(leftCents)/100);leftover.className='metric-value';leftover.style.color='var(--red)';note.textContent='Reduce a percentage to fit this paycheck.'}
+        else if(pct<99.999999){status.textContent='Partially allocated';status.classList.add('warn');leftover.style.color='';leftover.textContent=money.format(Math.max(0,leftCents)/100);note.textContent='You still have money without a category.'}
+        else{status.textContent='Fully allocated';leftover.style.color='';leftover.textContent=money.format(Math.max(0,leftCents)/100);note.textContent='100% of your paycheck has a plan.'}
+        $('progress').style.width=Math.min(100,Math.max(0,pct))+'%';$('progress').style.background=pct>100?'var(--red)':'';
+      }
+      $('paycheck').addEventListener('input',()=>{const value=Number($('paycheck').value);if(Number.isFinite(value)&&value>=0){state.paycheck=value;save();document.querySelectorAll('.category').forEach((row,index)=>updateAmount(state.categories[index],row));updateSummary()}});
+      $('add-form').addEventListener('submit',event=>{event.preventDefault();const input=$('new-category'),name=input.value.trim();if(!name){input.focus();return}state.categories.push({id:makeId(),name,percent:0});input.value='';save();render();input.focus();notify('Category added at 0%. Set its percentage when you’re ready.')});
+      render();
+      if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    })();
+  </script>
+</body>
+</html>
